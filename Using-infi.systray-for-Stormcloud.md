@@ -1,4 +1,4 @@
-Example of how to build a function in infi.systray for the System Tray menu: 
+Example of how to build a function in infi.systray for the System Tray menu:
 ```
     systray_menu_options = (
         (

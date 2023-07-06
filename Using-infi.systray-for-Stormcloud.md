@@ -1,5 +1,5 @@
 Example of how to build a function in infi.systray for the System Tray menu: 
-`
+```
     systray_menu_options = (
         (
             "Backup now",
@@ -17,4 +17,4 @@ Example of how to build a function in infi.systray for the System Tray menu:
     ,)
     systray = SysTrayIcon("stormcloud.ico", "Stormcloud Backup Engine", systray_menu_options)
     systray.start()
-`
+```

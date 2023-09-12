@@ -2,6 +2,7 @@
 2. Follow the instructions to install.
 3. Open PuTTY from the start menu (if you will be using it regularly you can also "pin to taskbar")
 4. At the PuTTY Configuration default menu, include the following information on the "Session" tab:
+  <br>
   a. Host Name (or IP address): root@apps.darkage.io
   <br>
   b. Port: 22

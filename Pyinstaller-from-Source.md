@@ -29,6 +29,3 @@ Save as `app.manifest` and include the switch: `--manifest app.manifest`
 
 ### All together
 `pyinstaller --onefile --noconsole --icon=stormcloud.ico --win-private-assemblies --name "Stormcloud Backup Engine" --hidden-import pkg_resources --hidden-import infi.systray --manifest app.manifest stormcloud.py`
-
-### Signing code after it is built
-https://express.esigner.com/

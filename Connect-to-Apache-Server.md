@@ -3,8 +3,11 @@
 3. Open PuTTY from the start menu (if you will be using it regularly you can also "pin to taskbar")
 4. At the PuTTY Configuration default menu, include the following information on the "Session" tab:
   a. Host Name (or IP address): root@apps.darkage.io
+  <br>
   b. Port: 22
+  <br>
   c. Saved Sessions: (your preferred session name)
+  <br>
 5. Click "Save" to the right of the Saved Sessions box.
 6. Click "Open" at the bottom of the PuTTY Configuration box.
 

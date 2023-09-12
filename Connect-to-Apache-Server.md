@@ -11,6 +11,6 @@
 You should now be able to access the Apache Server. Below are a couple useful commands:
 
 
-Restart apache server: ```**systemctl restart apache2**```
+Restart apache server: ```systemctl restart apache2```
 <br>
-Show log traceback: ```**egrep -A 7 -i traceback /var/log/apache2/error.log**```
+Show log traceback: ```egrep -A 7 -i traceback /var/log/apache2/error.log```

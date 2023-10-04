@@ -14,5 +14,6 @@ You should now be able to access the Apache Server. Below are a couple useful co
 Restart apache server: ```systemctl restart apache2```
 <br>
 Restart node.js server: ```systemctl restart nodejs```
+<br>
 Show log traceback: ```egrep -A 7 -i traceback /var/log/apache2/error.log```
 Views logs from Node.JS running under systemd: ```journalctl -u nodejs.service | tail -100```

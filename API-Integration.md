@@ -12,8 +12,8 @@ HTTPS requests can use a variety of "verbs", chiefly among them are `GET` and `P
 
 ### `queue-file-for-restore [POST]`
 
-Request parameters:
-* `api_key` - the api_key associated with the customer
-* `agent_id` - the agent_id associated with the device in question
+Request parameters (must be formatted as an `application/json`):
+* `api_key` - the API key associated with the customer
+* `agent_id` - the Agent ID associated with the device in question
 * `file_path` - the full POSIX path to the file on the client's machine. i.e. `E:/DarkAge/Stormcloud/Test/file.txt`
 

@@ -3,5 +3,3 @@ To sync the current instance of /var/www/html with Github (specifically, the htt
 `scgitsync`
 
 This will copy the contents of /var/www/html to the git repository (hosted on apps.darkage.io in a subdirectory of /root) and commit and push the contents to the remote github repo.
-
-Tagging [@EccentricKnight] and [@PaulThomasWI] for awareness.

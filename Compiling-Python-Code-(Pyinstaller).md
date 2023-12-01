@@ -48,8 +48,10 @@ Here's what I managed to do on my system to get it to work:
 7. `cd C:\Pyinstaller\pyinstaller`
 8. `pip install .`
 9. If that works, it should add the pyinstaller EXE to your path
-10. Rebuilt stormcloud with this pyinstaller and uploaded to VT
+10. Rebuild stormcloud
+11. Sign the code. If you are using cloudsigner, make sure to get it signed before you upload to VT. SSL.com appears to be doing a VirusTotal lookup for the file hash when you go to sign it and if it has popped on even a single AV eSigner will not sign it.
+12. Once signed, you can upload to VT.
 
 # VirusTotal for current versions
-- client: https://www.virustotal.com/gui/file/b6a478fb7012b40c2abd6fefb83b043ccea8373a3c62a4d60257815bbfea45bb?nocache=1
-- installer: https://www.virustotal.com/gui/file/6afc26aaba9cf69a212aa4da4eaeced1bc988982d55739d1ccf02ce4ed42dff0?nocache=1
+- client: 
+- installer:

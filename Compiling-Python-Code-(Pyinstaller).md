@@ -28,7 +28,7 @@ Opening this issue to document possible options to use with pyinstaller until we
 Save as `app.manifest` and include the switch: `--manifest app.manifest`
 
 ### All together
-`pyinstaller --onefile --noconsole --icon=stormcloud.ico --win-private-assemblies --name "Stormcloud Backup Engine" --hidden-import pkg_resources --hidden-import infi.systray --manifest app.manifest stormcloud.py`
+`pyinstaller --onefile --noconsole --icon=stormcloud.ico --hidden-import pkg_resources --hidden-import infi.systray stormcloud.py`
 
 
 

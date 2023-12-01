@@ -53,5 +53,5 @@ Here's what I managed to do on my system to get it to work:
 12. Once signed, you can upload to VT.
 
 # VirusTotal for current versions
-- client: 
-- installer:
+- client: https://www.virustotal.com/gui/file/4e5dee9d2cb55c903a47d9913f4793825034e447b72e54d462c7b46d1a0ed517?nocache=1
+- installer: https://www.virustotal.com/gui/file/f1c59ad6d3e76d3980130cac5b423d21d1f67420aa2da2d8819561291d72c9c7?nocache=1

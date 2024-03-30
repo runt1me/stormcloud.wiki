@@ -7,11 +7,7 @@ First, you need to download signtool from the Microsoft SDK. It comes as a giant
 
 Make note of where the install gets written. By default on Windows it will probably go to `C:\Program Files (x86)\Windows Kits\10` or a similar place. Then, using file explorer search or some other method, find the directory which contains the signtool.exe binary. There will probably be several for various CPU architectures. My system is x86_64, so the full path to the directory for the one I'm using is: `C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64`. You will need to add that to your PATH environment variable and save the PATH.
 
-Once you've done that, pop up a new command prompt so that it picks up the new PATH, and you can now invoke `signtool.exe`:
-
-`signtool -h`
-
-Now, the whole command to sign our executables (this assumes the unsigned executables are in `E:\DarkAge\stormcloud-release\`:
+Once you've done that, pop up a new command prompt so that it picks up the new PATH. Here's the command to sign our executables (this assumes the unsigned executables are in `E:\DarkAge\stormcloud-release\`:
 
 `signtool sign /fd sha256 /tr http://ts.ssl.com /td sha256 /n "Dark Age" "E:\DarkAge\stormcloud-release\*"`
 

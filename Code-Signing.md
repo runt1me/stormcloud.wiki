@@ -1,7 +1,7 @@
 ### Signing code after it is built
 This can now be done only with the YubiKey. I revoked our Cloud signing certificate so we don't pay out the *** for that silliness.
 
-All of the following steps require the Yubikey to first be inserted into the computer, and for Windows to have recognized the certificate. I had to first install the Yubikey mini-driver for this to work (link here)[https://www.yubico.com/support/download/smart-card-drivers-tools/]. When it is recognized, it should show up in the Windows Certificate Store (can be opened by invoking `certmgr.msc` through the Window-key search dialog) in the "Personal -> Certificates" pane. It should have SSL.com in the issuer field.
+All of the following steps require the Yubikey to first be inserted into the computer, and for Windows to have recognized the certificate. I had to first install the Yubikey mini-driver for this to work [link here](https://www.yubico.com/support/download/smart-card-drivers-tools/). When it is recognized, it should show up in the Windows Certificate Store (can be opened by invoking `certmgr.msc` through the Window-key search dialog) in the "Personal -> Certificates" pane. It should have SSL.com in the issuer field.
 
 First, you need to download signtool from the Microsoft SDK. It comes as a giant installer with a whole bunch of other crap in it. Just remove all of the unneeded stuff and only choose Code signing tools.
 

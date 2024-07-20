@@ -1,6 +1,11 @@
 PyInstaller Guide:
 Opening this issue to document possible options to use with pyinstaller until we get this nailed down.
 
+## Bottom-line up front
+`pyinstaller --onefile --noconsole --icon=stormcloud.ico --hidden-import pkg_resources --hidden-import infi.systray stormcloud.py`
+
+## Explanation of arguments
+
 ### Standard pyinstaller arguments for GUI application
 `--onefile --noconsole --icon=stormcloud.ico`
 
@@ -27,10 +32,6 @@ Opening this issue to document possible options to use with pyinstaller until we
 
 Save as `app.manifest` and include the switch: `--manifest app.manifest`
 
-### All together
-`pyinstaller --onefile --noconsole --icon=stormcloud.ico --hidden-import pkg_resources --hidden-import infi.systray stormcloud.py`
-
-
 
 
 # Compiling pyinstaller from source
@@ -50,8 +51,4 @@ Here's what I managed to do on my system to get it to work:
 9. If that works, it should add the pyinstaller EXE to your path
 10. Rebuild stormcloud
 11. Sign the code. If you are using cloudsigner, make sure to get it signed before you upload to VT. SSL.com appears to be doing a VirusTotal lookup for the file hash when you go to sign it and if it has popped on even a single AV eSigner will not sign it.
-12. Once signed, you can upload to VT.
-
-# VirusTotal for current versions
-- client: https://www.virustotal.com/gui/file/4e5dee9d2cb55c903a47d9913f4793825034e447b72e54d462c7b46d1a0ed517?nocache=1
-- installer: https://www.virustotal.com/gui/file/f8b6356dbbe82536bc2e85182c42fbfb283b043146d9e460311fcf9bbc99aacd?nocache=1
+12. ~~Once signed, you can upload to VT.~~ **Do not upload builds that are actually intended for production to VirusTotal**. It may increase the chance that it gets flagged on some budget AV products.

@@ -22,6 +22,6 @@ Previously we used SSL.com's cloud signing features, but they charged a lot of m
 
 Commands can be found on the Code Signing page linked above.
 
-## Step 3: Pushing code to production servers
+## Step 3: Pushing signed executables to production servers
 
 After the executables are signed, transfer them to the appropriate directory on the appropriate machine (currently `/var/www/stormcloud/sc-dist` on `www2`, but may change in the future). Currently, we are just doing this via SCP.

@@ -70,3 +70,15 @@ apt install certbot python3-certbot-apache
 certbot --apache -d apps-dev.darkage.io
 
 ```
+Allegedly certbot now sets up automatic renewal for the certificate via a systemd timer.
+
+```
+systemctl status certbot.timer
+● certbot.timer - Run certbot twice daily
+     Loaded: loaded (/lib/systemd/system/certbot.timer; enabled; vendor preset: enabled)
+     Active: active (waiting) since Tue 2024-09-17 12:34:47 UTC; 7min ago
+    Trigger: Wed 2024-09-18 10:45:58 UTC; 22h left
+   Triggers: ● certbot.service
+
+Sep 17 12:34:47 apps-dev systemd[1]: Started Run certbot twice daily.
+```

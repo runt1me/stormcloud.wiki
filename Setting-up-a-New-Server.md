@@ -162,5 +162,7 @@ You might need to install / enable some modules as you go:
 ```
 # Install WSGI
 apt install libapache2-mod-wsgi-py3
+
+# Enable proxying
 a2enmod proxy
 ```

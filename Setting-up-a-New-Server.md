@@ -34,3 +34,29 @@ allow apache 80/443
 -- apache sites
 -- apache modules
 -- coldfusion stuff 
+
+Installing ColdFusion
+Get the .zip file for Linux x86_64 (non-GUI) edition and bring it over to the server
+Unzip and run ./cfusion/bin/cfinstall.sh. Make sure to select developer edition at each prompt
+```
+================================================================================
+Install Type
+------------
+
+3. Developer Edition
+
+Installation Choice [1]: 3
+
+================================================================================
+Select ColdFusion Server Profile
+--------------------------------
+
+Development Profile: Use this profile only for development purposes. Note that features like Server Debugging and RDS are enabled by default for this profile.
+
+1. Production Profile + Secure Profile
+2. Production Profile
+3. Development Profile
+
+Select ColdFusion Server Profile [1]: 3
+
+```

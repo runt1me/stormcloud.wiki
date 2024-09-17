@@ -69,10 +69,8 @@ Development Profile: Use this profile only for development purposes. Note that f
 Select ColdFusion Server Profile [1]: 3
 
 ```
-After installing make some edits to `/opt/ColdFusion/cfusion/runtime/conf/server.xml`:
--- Change admin port to 8443
--- Configure HTTPS
 
+## Configure SSL certificates
 Get SSL certificate from R3. Will need barebones apache config for this
 ```
 apt install certbot python3-certbot-apache
@@ -92,6 +90,7 @@ systemctl status certbot.timer
 Sep 17 12:34:47 apps-dev systemd[1]: Started Run certbot twice daily.
 ```
 
+## Configure SSL certificates - ColdFusion
 Once you have the cert from R3 you will need to setup the cert with the ColdFusion keystore. The keystore basically loads the key into memory and just keeps it there, so it won't load in the updated cert/key files once they renew (gross lol)
 ```
 openssl pkcs12 -export -in /etc/letsencrypt/live/apps-dev.darkage.io/cert.pem -inkey /etc/letsencrypt/live/apps-dev.darkage.io/privkey.pem -out cf.p12 -name cert_pkcs12 -CAfile /etc/letsencrypt/live/apps-dev.darkage.io/fullchain.pem -caname root
@@ -102,8 +101,22 @@ Verifying - Enter Export Password:
 ```
 Follow the prompts with the passwords. And then add the relevant password to the server.xml file. Make sure that the alias name that you specify on the keytool command matches what you put in server.xml.
 
+After installing make some edits to `/opt/ColdFusion/cfusion/runtime/conf/server.xml` to change the admin port to 8443 and configure HTTPS.
+```
+### /opt/ColdFusion/cfusion/runtime/conf/server.xml
+  <Connector
+    port="8443" protocol="HTTP/1.1"
+    connectionTimeout="20000" secure="true" maxThreads="150"
+    keystoreFile="<PATH TO FILE>"
+    keystorePass="<PASSWORD>"
+    keyAlias="<ALIAS>"
+    SSLEnabled="true" scheme="https"
+    clientAuth="false" sslProtocol="TLS"
+  />
+```
+Restart ColdFusion server:
+`/opt/ColdFusion/cfusion/bin/coldfusion restart`
+
 Once this is done you should hopefully be able to login to the ColdFusion administrator panel: `https://<server name>:8443/CFIDE/administrator`
 
--- apache sites
--- apache modules
--- coldfusion stuff 
+## Configure SSL certificates - Base Apache

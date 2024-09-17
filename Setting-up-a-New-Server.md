@@ -125,10 +125,20 @@ Once this is done you should hopefully be able to login to the ColdFusion admini
 ## Apache -> ColdFusion connector
 ```
 apt install libapache2-mod-jk
+
+# Add the following lines to /etc/apache2/apache2.conf:
+Include "/etc/apache2/mod_jk.conf"
+Include "/opt/ColdFusion/config/wsconfig/1/mod_jk_vhost.conf"
+
+# Make sure that mod_jk is only loaded once. If it is listed in /etc/apache2/apache2.conf, it should not be loaded by apache's module system.
+a2dismod jk
+
+# Connector script for ColdFusion and Apache
 /opt/ColdFusion/cfusion/runtime/bin/wsconfig -ws Apache -dir /etc/apache2 -bin /usr/sbin/apache2 -script /usr/sbin/apachectl -v
 
 ### Modify /etc/apache2/workers.properties:
 # Change "localhost" to "127.0.0.1" for the worker.cfusion.host value
+# Having "localhost" here has caused failures in the past to resolve the name for IPv6 requests
 worker.cfusion.host=127.0.0.1
 
 ```

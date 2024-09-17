@@ -10,6 +10,8 @@
 ------ apt update / upgrade
 ------ net-tools
 ------ vim
------- ...
+------ apache
 ---- Setup SSH keys
+------ add rsa type to ssh config
+
 

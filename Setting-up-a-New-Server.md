@@ -83,7 +83,7 @@ systemctl status certbot.timer
 Sep 17 12:34:47 apps-dev systemd[1]: Started Run certbot twice daily.
 ```
 
-Once you have the cert from R3 you will need to setup the cert with the ColdFusion keystore.
+Once you have the cert from R3 you will need to setup the cert with the ColdFusion keystore. The keystore basically loads the key into memory and just keeps it there, so it won't load in the updated cert/key files once they renew (gross lol)
 ```
 openssl pkcs12 -export -in /etc/letsencrypt/live/apps-dev.darkage.io/cert.pem -inkey /etc/letsencrypt/live/apps-dev.darkage.io/privkey.pem -out cf.p12 -name cert_pkcs12 -CAfile /etc/letsencrypt/live/apps-dev.darkage.io/fullchain.pem -caname root
 Enter Export Password:

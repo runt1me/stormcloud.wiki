@@ -1,21 +1,33 @@
-## Setting up a New Server
+# Setting up a New Server
 
--- Deploy on Vultr
+## Deploy on Vultr
+Log into Vultr and deploy the new instance. Once it's setup, you should get a username and password which can be used to make the initial SSH connection to its IP address.
 
--- Set up DNS (Namecheap)
+## Set up DNS (Namecheap)
+Log into namecheap and set up a DNS "A" record for the hostname and IP address. This can be done by going to "Manage" -> "Advanced Settings" -> new record.
 
--- Configure SSH
----- Login via username and password (root / password from Vultr)
----- Install basic packages
------- apt update / upgrade
------- net-tools
------- vim
------- apache
----- Setup SSH keys
------- add rsa type to ssh config
------- add ssh keys to authorized_keys
+## Initial Configuration via SSH
+Perform initial login via username and password (root / password from Vultr).
 
------- configure firewall -- iptables // iptables-save // rules.v4 + rules.v6
+### Install basic packages
+```
+apt update
+apt upgrade
+apt install net-tools vim apache2
+```
+### Setup SSH keys
+If necessary, copy over the `authorized_keys` file from another server into `/root/.ssh/authorized_keys`. Then, modify /etc/ssh/sshd_config to allow login with RSA type SSH keys:
+```
+### /etc/ssh/sshd_config
+# Allow ssh-rsa type keys to connect to openssh > 8.8
+HostkeyAlgorithms +ssh-rsa
+PubkeyAcceptedAlgorithms +ssh-rsa
+```
+Restart SSH:
+`systemctl restart sshd`
+
+## Configure firewall
+Copy over `rules.v4` and `rules.v6` from another server to get its firewall config.
 ```
 [11:54:11] root@apps:[/root]: cat ufw_sucks
 ufw disable

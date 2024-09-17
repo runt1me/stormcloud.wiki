@@ -14,4 +14,7 @@
 ---- Setup SSH keys
 ------ add rsa type to ssh config
 
+------ configure firewall -- iptables // iptables-save // rules.v4 + rules.v6
+
+
 

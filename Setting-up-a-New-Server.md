@@ -60,3 +60,9 @@ Development Profile: Use this profile only for development purposes. Note that f
 Select ColdFusion Server Profile [1]: 3
 
 ```
+After installing make some edits to `/opt/ColdFusion/cfusion/runtime/conf/server.xml`:
+-- Change admin port to 8443
+-- Configure HTTPS
+
+
+

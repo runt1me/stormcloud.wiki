@@ -68,7 +68,7 @@ Get SSL certificate from R3. Will need barebones apache config for this
 ```
 apt install certbot python3-certbot-apache
 certbot --apache -d apps-dev.darkage.io
-
+certbot renew --dry-run
 ```
 Allegedly certbot now sets up automatic renewal for the certificate via a systemd timer.
 

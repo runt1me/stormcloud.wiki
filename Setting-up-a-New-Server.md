@@ -140,5 +140,16 @@ a2dismod jk
 # Change "localhost" to "127.0.0.1" for the worker.cfusion.host value
 # Having "localhost" here has caused failures in the past to resolve the name for IPv6 requests
 worker.cfusion.host=127.0.0.1
+```
 
+Next, you will need to bring over the Virtual Hosts files. This is site-specific, you can copy a host file from another device, but you will need to change some settings. At the very least you will need to change the ServerName directives.
+
+Once that is complete, enable the sites that you want to use:
+`a2ensite <site name>`
+
+You might need to install / enable some modules as you go:
+```
+# Install WSGI
+apt install libapache2-mod-wsgi-py3
+a2enmod proxy
 ```

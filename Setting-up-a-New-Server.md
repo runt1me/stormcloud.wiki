@@ -120,3 +120,15 @@ Restart ColdFusion server:
 Once this is done you should hopefully be able to login to the ColdFusion administrator panel: `https://<server name>:8443/CFIDE/administrator`
 
 ## Configure SSL certificates - Base Apache
+
+
+## Apache -> ColdFusion connector
+```
+apt install libapache2-mod-jk
+/opt/ColdFusion/cfusion/runtime/bin/wsconfig -ws Apache -dir /etc/apache2 -bin /usr/sbin/apache2 -script /usr/sbin/apachectl -v
+
+### Modify /etc/apache2/workers.properties:
+# Change "localhost" to "127.0.0.1" for the worker.cfusion.host value
+worker.cfusion.host=127.0.0.1
+
+```

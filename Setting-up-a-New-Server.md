@@ -82,3 +82,13 @@ systemctl status certbot.timer
 
 Sep 17 12:34:47 apps-dev systemd[1]: Started Run certbot twice daily.
 ```
+
+Once you have the cert from R3 you will need to setup the cert with the ColdFusion keystore.
+```
+openssl pkcs12 -export -in /etc/letsencrypt/live/apps-dev.darkage.io/cert.pem -inkey /etc/letsencrypt/live/apps-dev.darkage.io/privkey.pem -out cf.p12 -name cert_pkcs12 -CAfile /etc/letsencrypt/live/apps-dev.darkage.io/fullchain.pem -caname root
+Enter Export Password:
+Verifying - Enter Export Password:
+
+/opt/ColdFusion/jre/bin/keytool -importkeystore -srckeystore /opt/ColdFusion/cfusion/runtime/conf/cf.p12 -destkeystore /opt/ColdFusion/jre/bin/cf.keystore
+```
+Follow the prompts with the passwords. And then add the relevant password to the server.xml file. Make sure that the alias name that you specify on the keytool command matches what you put in server.xml.

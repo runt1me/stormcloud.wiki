@@ -27,9 +27,8 @@ Restart SSH:
 `systemctl restart sshd`
 
 ## Configure firewall
-Copy over `rules.v4` and `rules.v6` from another server to get its firewall config.
+Copy over `rules.v4` and `rules.v6` from another server to get its firewall config. Then, run the following to uninstall UFW and setup iptables: 
 ```
-[11:54:11] root@apps:[/root]: cat ufw_sucks
 ufw disable
 apt-get remove ufw
 apt-get purge ufw
@@ -39,17 +38,15 @@ ip6tables-save > /etc/iptables/rules.v6
 service iptables restart
 service ip6tables restart
 ```
+Make sure to allow traffic to apache ports:
+```
+iptables -I INPUT -p tcp --dport 80 -j ACCEPT
+iptables -I INPUT -p tcp --dport 443 -j ACCEPT
+iptables -I INPUT -p tcp --dport 8443 -j ACCEPT
+```
 
-allow apache 80/443
-
------- Download barebones apache
--- apache sites
--- apache modules
--- coldfusion stuff 
-
-Installing ColdFusion
-Get the .zip file for Linux x86_64 (non-GUI) edition and bring it over to the server
-Unzip and run ./cfusion/bin/cfinstall.sh. Make sure to select developer edition at each prompt
+## Installing ColdFusion
+Get the .zip file for Linux x86_64 (non-GUI) edition and bring it over to the server. Unzip and run ./cfusion/bin/cfinstall.sh. Make sure to select developer edition at each prompt.
 ```
 ================================================================================
 Install Type
@@ -106,3 +103,7 @@ Verifying - Enter Export Password:
 Follow the prompts with the passwords. And then add the relevant password to the server.xml file. Make sure that the alias name that you specify on the keytool command matches what you put in server.xml.
 
 Once this is done you should hopefully be able to login to the ColdFusion administrator panel: `https://<server name>:8443/CFIDE/administrator`
+
+-- apache sites
+-- apache modules
+-- coldfusion stuff 

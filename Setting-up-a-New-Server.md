@@ -119,9 +119,6 @@ Restart ColdFusion server:
 
 Once this is done you should hopefully be able to login to the ColdFusion administrator panel: `https://<server name>:8443/CFIDE/administrator`
 
-## Configure SSL certificates - Base Apache
-
-
 ## Apache -> ColdFusion connector
 ```
 apt install libapache2-mod-jk
@@ -141,8 +138,22 @@ a2dismod jk
 # Having "localhost" here has caused failures in the past to resolve the name for IPv6 requests
 worker.cfusion.host=127.0.0.1
 ```
+## Configure SSL certificates - Base Apache
 
-Next, you will need to bring over the Virtual Hosts files. This is site-specific, you can copy a host file from another device, but you will need to change some settings. At the very least you will need to change the ServerName directives.
+Configuring Apache with SSL is done by adding the path to the certificate to one of the enabled sites files. For example:
+```
+# /etc/apache2/sites-available/000-default-le-ssl.conf
+<IfModule mod_ssl.c>
+<VirtualHost *:443>
+
+    SSLCertificateFile /etc/letsencrypt/live/apps-dev.darkage.io/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/apps-dev.darkage.io/privkey.pem
+
+</VirtualHost>
+</IfModule>
+```
+
+Editing the virtual hosts files is very site-specific and out of scope for this guide. You can probably use another one as a template, but you will need to change some settings. At the very least you will need to change the ServerName directives.
 
 Once that is complete, enable the sites that you want to use:
 `a2ensite <site name>`

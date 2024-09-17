@@ -17,3 +17,8 @@
 
 ------ configure firewall -- iptables // iptables-save // rules.v4 + rules.v6
 allow apache 80/443
+
+------ configure apache
+-- apache sites
+-- apache modules
+-- coldfusion stuff 

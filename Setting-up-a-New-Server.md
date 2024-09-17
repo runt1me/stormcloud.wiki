@@ -92,3 +92,5 @@ Verifying - Enter Export Password:
 /opt/ColdFusion/jre/bin/keytool -importkeystore -srckeystore /opt/ColdFusion/cfusion/runtime/conf/cf.p12 -destkeystore /opt/ColdFusion/jre/bin/cf.keystore
 ```
 Follow the prompts with the passwords. And then add the relevant password to the server.xml file. Make sure that the alias name that you specify on the keytool command matches what you put in server.xml.
+
+Once this is done you should hopefully be able to login to the ColdFusion administrator panel: `https://<server name>:8443/CFIDE/administrator`

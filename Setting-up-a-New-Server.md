@@ -30,7 +30,7 @@ service ip6tables restart
 
 allow apache 80/443
 
------- configure apache
+------ Download barebones apache
 -- apache sites
 -- apache modules
 -- coldfusion stuff 
@@ -64,5 +64,9 @@ After installing make some edits to `/opt/ColdFusion/cfusion/runtime/conf/server
 -- Change admin port to 8443
 -- Configure HTTPS
 
+Get SSL certificate from R3. Will need barebones apache config for this
+```
+apt install certbot python3-certbot-apache
+certbot --apache -d apps-dev.darkage.io
 
-
+```

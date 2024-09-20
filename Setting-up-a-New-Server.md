@@ -166,3 +166,6 @@ apt install libapache2-mod-wsgi-py3
 # Enable proxying
 a2enmod proxy
 ```
+
+Install MySQL connector and setup ColdFusion MySQL data source.
+

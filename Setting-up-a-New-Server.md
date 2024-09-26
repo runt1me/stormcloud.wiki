@@ -167,5 +167,5 @@ apt install libapache2-mod-wsgi-py3
 a2enmod proxy
 ```
 
-Install MySQL connector and setup ColdFusion MySQL data source. Save to /opt/ColdFusion/cfusion/lib.
+Install the MySQL connector and setup ColdFusion MySQL data source. Extract the `.jar` file from the connector and save it to `/opt/ColdFusion/cfusion/lib`. To setup the data source, you will need to go into the ColdFusion admin panel and enter the server name, database name, username, password, and so on.
 
